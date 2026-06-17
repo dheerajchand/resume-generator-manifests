@@ -26,6 +26,9 @@ spec:
             httpGet:
               path: /admin/login/
               port: 8080
+              httpHeaders:
+                - name: Host
+                  value: resume.dheerajchand.com
             initialDelaySeconds: 60
             periodSeconds: 10
             failureThreshold: 6
@@ -33,6 +36,9 @@ spec:
             httpGet:
               path: /admin/login/
               port: 8080
+              httpHeaders:
+                - name: Host
+                  value: resume.dheerajchand.com
             initialDelaySeconds: 120
             periodSeconds: 30
             failureThreshold: 3

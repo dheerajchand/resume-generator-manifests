@@ -11,7 +11,7 @@ data:
   SQL_PORT: "5432"
   SQL_DATABASE: "resume_generator"
   SQL_USER: "resume_generator"
-  ALLOWED_HOSTS: "resume.dheerajchand.com"
+  ALLOWED_HOSTS: "resume.dheerajchand.com,localhost,127.0.0.1,.resume-generator.svc.cluster.local"
   CSRF_TRUSTED_ORIGINS: "https://resume.dheerajchand.com"
   FROM_EMAIL: "dheeraj@dheerajchand.com"
   REPLY_TO_EMAIL: "dheeraj.chand@gmail.com"
