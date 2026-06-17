@@ -41,6 +41,8 @@ spec:
                 name: resume-generator-config
             - secretRef:
                 name: resume-generator-postgres
+            - secretRef:
+                name: resume-generator-django
           env:
             - name: RESEND_API_KEY
               valueFrom:
