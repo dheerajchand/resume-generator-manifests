@@ -1,0 +1,65 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: resume-generator-build
+  namespace: tekton-pipelines
+spec:
+  description: |
+    Build dheerajchand/resume_generator on push, push the image to the
+    internal registry, and trigger an ArgoCD sync.
+  params:
+    - name: repo-url
+      type: string
+      default: https://github.com/dheerajchand/resume_generator.git
+    - name: revision
+      type: string
+      default: main
+    - name: branch
+      type: string
+      default: main
+    - name: run-id
+      type: string
+      default: manual
+  workspaces:
+    - name: shared-workspace
+      description: Shared workspace for source code across tasks
+  tasks:
+    - name: clone
+      params:
+        - name: repo-url
+          value: $(params.repo-url)
+        - name: revision
+          value: $(params.revision)
+      taskRef:
+        name: electinfo-git-clone
+      workspaces:
+        - name: source
+          workspace: shared-workspace
+    - name: build-push
+      runAfter:
+        - clone
+      params:
+        - name: branch
+          value: $(params.branch)
+      taskRef:
+        name: sites-build-bake
+      workspaces:
+        - name: source
+          workspace: shared-workspace
+    - name: restart-web
+      runAfter:
+        - build-push
+      params:
+        - name: deployment-name
+          value: resume-generator
+        - name: namespace
+          value: resume-generator
+        - name: argocd-app
+          value: app-resume-generator
+      taskRef:
+        name: electinfo-restart-deployment
+      when:
+        - input: $(params.branch)
+          operator: in
+          values:
+            - main

@@ -1,0 +1,19 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: resume-generator
+  namespace: resume-generator
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`resume.dheerajchand.com`)
+      priority: 10
+      services:
+        - kind: Service
+          name: resume-generator
+          namespace: resume-generator
+          port: 8080
+  tls:
+    secretName: resume-generator-tls

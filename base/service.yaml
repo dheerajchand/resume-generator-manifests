@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: resume-generator
+  namespace: resume-generator
+  labels:
+    app: resume-generator
+spec:
+  type: ClusterIP
+  selector:
+    app: resume-generator
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+      protocol: TCP

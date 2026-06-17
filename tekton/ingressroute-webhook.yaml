@@ -1,0 +1,18 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: resume-generator-webhook
+  namespace: traefik
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`resume-generator.webhook.elect.info`)
+      services:
+        - name: el-resume-generator-listener
+          namespace: tekton-pipelines
+          port: 8080
+  tls:
+    secretName: resume-generator-webhook-electinfo-tls

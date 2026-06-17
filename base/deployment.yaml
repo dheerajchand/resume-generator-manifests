@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resume-generator
+  namespace: resume-generator
+  labels:
+    app: resume-generator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: resume-generator
+  template:
+    metadata:
+      labels:
+        app: resume-generator
+    spec:
+      containers:
+        - name: web
+          image: localhost:32000/resume-generator:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /admin/login/
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /admin/login/
+              port: 8080
+            initialDelaySeconds: 120
+            periodSeconds: 30
+            failureThreshold: 3
+          envFrom:
+            - configMapRef:
+                name: resume-generator-config
+            - secretRef:
+                name: resume-generator-postgres
+          env:
+            - name: RESEND_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: resume-generator-secrets
+                  key: RESEND_API_KEY
+                  optional: true
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi

@@ -1,0 +1,14 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: resume-generator-webhook-electinfo-tls
+  namespace: traefik
+spec:
+  commonName: resume-generator.webhook.elect.info
+  dnsNames:
+    - resume-generator.webhook.elect.info
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  secretName: resume-generator-webhook-electinfo-tls

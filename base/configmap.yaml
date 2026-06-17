@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: resume-generator-config
+  namespace: resume-generator
+data:
+  DJANGO_SETTINGS_MODULE: "resume_generator_django.settings_production"
+  DEBUG: "0"
+  SQL_ENGINE: "django.db.backends.postgresql"
+  SQL_HOST: "db-postgis-master.default.svc.cluster.local"
+  SQL_PORT: "5432"
+  SQL_DATABASE: "resume_generator"
+  SQL_USER: "resume_generator"
+  ALLOWED_HOSTS: "resume.dheerajchand.com"
+  CSRF_TRUSTED_ORIGINS: "https://resume.dheerajchand.com"
+  FROM_EMAIL: "dheeraj@dheerajchand.com"
+  REPLY_TO_EMAIL: "dheeraj.chand@gmail.com"
