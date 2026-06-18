@@ -15,3 +15,7 @@ data:
   CSRF_TRUSTED_ORIGINS: "https://resume.dheerajchand.com"
   FROM_EMAIL: "dheeraj@dheerajchand.com"
   REPLY_TO_EMAIL: "dheeraj.chand@gmail.com"
+  EMAIL_HOST: "smtp.dreamhost.com"
+  EMAIL_PORT: "587"
+  EMAIL_HOST_USER: "dheeraj@dheerajchand.com"
+  PORT: "8080"
