@@ -49,13 +49,8 @@ spec:
                 name: resume-generator-postgres
             - secretRef:
                 name: resume-generator-django
-          env:
-            - name: RESEND_API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: resume-generator-secrets
-                  key: RESEND_API_KEY
-                  optional: true
+            - secretRef:
+                name: resume-generator-email
           resources:
             requests:
               cpu: 250m
